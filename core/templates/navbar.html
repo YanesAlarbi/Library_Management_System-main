@@ -1,0 +1,92 @@
+<nav class="bg-gradient-to-r from-blue-700 via-blue-800 to-blue-900 text-white shadow-lg">
+    <div class="container mx-auto flex items-center justify-between p-4">
+        <!-- Brand and Balance -->
+        <div class="flex items-center space-x-4">
+            <span class="text-2xl font-bold tracking-wide">
+                <a href="/" class="hover:text-yellow-400 transition duration-300">BookHaven Library</a>
+            </span>
+            {% if request.user.is_authenticated %}
+                <button id="balanceButton" 
+                        class="px-4 py-2 bg-yellow-500 text-blue-900 font-semibold rounded-lg hover:bg-yellow-600 transition duration-300">
+                    Show Balance
+                </button>
+                <span id="balanceDisplay" class="hidden text-yellow-400 font-semibold">
+                    Balance: {{ request.user.account.balance }}
+                </span>
+            {% endif %}
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="lg:hidden">
+            <button id="menuToggle" class="text-white hover:text-yellow-400 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-current" viewBox="0 0 24 24">
+                    <rect x="4" y="5" width="16" height="2"></rect>
+                    <rect x="4" y="12" width="16" height="2"></rect>
+                    <rect x="4" y="19" width="16" height="2"></rect>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Navbar Links -->
+        <div id="navbarLinks" class="hidden lg:flex flex-col lg:flex-row items-center space-x-6">
+            {% if request.user.is_authenticated %}
+                <!-- Authenticated User Links -->
+                <a href="{% url 'deposit' %}" class="hover:text-yellow-400 transition duration-300">Deposit</a>
+                <a href="{% url 'report' %}" class="hover:text-yellow-400 transition duration-300">Transactions</a>
+                <a href="{% url 'withdraw' %}" class="hover:text-yellow-400 transition duration-300">Withdraw</a>
+                <a href="{% url 'my_books' %}" class="hover:text-yellow-400 transition duration-300">My Books</a>
+
+                <!-- Profile and Logout -->
+                <div class="flex items-center space-x-4">
+                    <a href="{% url 'profile' %}" class="px-4 py-2 bg-yellow-500 text-blue-900 font-semibold rounded-lg hover:bg-yellow-600 transition duration-300">
+                        Profile
+                    </a>
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="px-4 py-2 bg-red-500 font-semibold rounded-lg hover:bg-red-600 transition duration-300">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            {% else %}
+                <!-- Guest User Links -->
+                <a href="{% url 'login' %}" class="px-4 py-2 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition duration-300">
+                    Login
+                </a>
+                <a href="{% url 'register' %}" class="px-4 py-2 bg-yellow-500 text-blue-900 font-semibold rounded-lg hover:bg-yellow-600 transition duration-300">
+                    Register
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- JavaScript for Balance Toggle -->
+<script>
+    const balanceButton = document.getElementById('balanceButton');
+    const balanceDisplay = document.getElementById('balanceDisplay');
+
+    if (balanceButton) {
+        balanceButton.addEventListener('click', () => {
+            balanceButton.classList.add('hidden'); // Hide the button
+            balanceDisplay.classList.remove('hidden'); // Show the balance
+
+            // After 5 seconds, revert to the button
+            setTimeout(() => {
+                balanceDisplay.classList.add('hidden'); // Hide the balance
+                balanceButton.classList.remove('hidden'); // Show the button
+            }, 5000);
+        });
+    }
+</script>
+
+<!-- JavaScript for Mobile Menu Toggle -->
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navbarLinks = document.getElementById('navbarLinks');
+
+    menuToggle.addEventListener('click', () => {
+        navbarLinks.classList.toggle('hidden');
+        <!-- menuToggle.classList.add('hidden'); -->
+    });
+</script>
